@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Primera Página</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="corazones"></div>
+
+    <h1 class="latido">¡hola amor!</h1>
+
+    <p class="latido">Esta es mi primera pagina web</p>
+    <p class="latido">y este video es para vos</p>
+    <p class="latido" style="color:red;">Cielo Sofia Moyano</p>
+
+    <a href="https://www.youtube.com/shorts/WWFM4hs-Fvg"class="btn-corazon">Ir al video</a>
+
+</body>
+</html>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #ffe6f2;
+    overflow-x: hidden;
+    animation: heartbeat-bg 3s infinite;
+    position: relative;
+}
+
+/* Animación de palpitar para textos */
+.palpitando {
+    animation: latido 1.2s infinite;
+    display: inline-block;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Fondo animado con corazones */
+.corazones {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.corazon {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: caer 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes caer {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Botón con corazones */
+.btn-corazon {
+    position: relative;
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #ff4b8b, #ff8ac6);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 20px #ff4b8b;
+    transition: transform 0.2s;
+}
+
+.btn-corazon:hover {
+    transform: scale(1.1);
+}
+
+.btn-corazon::before,
+.btn-corazon::after {
+    content: "❤";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+}
+
+.btn-corazon::before {
+    left: -25px;
+}
+
+.btn-corazon::after {
+    right: -25px;
+}
